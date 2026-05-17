@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Soil Analysis Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Soil Analysis Results for {{ crop_name|title }}</h2>
+                
+                <h4 class="mt-4 mb-3">Parameter Analysis</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Current Value</th>
+                                <th>Optimal Value</th>
+                                <th>Status</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for param, data in analysis_results.items() %}
+                            <tr>
+                                <td><strong>{{ param|title }}</strong></td>
+                                <td>{{ data.current|round(2) }}</td>
+                                <td>{{ data.optimal|round(2) }}</td>
+                                <td>
+                                    {% if data.status == 'Optimal' %}
+                                        <span class="badge bg-success">{{ data.status }}</span>
+                                    {% elif data.status == 'Deficient' %}
+                                        <span class="badge bg-danger">{{ data.status }}</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">{{ data.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ data.unit }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if fertilizer_recommendations %}
+                <h4 class="mt-5 mb-3">Fertilizer Recommendations</h4>
+                <div class="list-group">
+                    {% for rec in fertilizer_recommendations %}
+                        <div class="list-group-item">
+                            <h5 class="mb-1"><i class="fas fa-flask-vial me-2"></i>{{ rec.name }}</h5>
+                            <p class="mb-1"><strong>Amount:</strong> {{ rec.amount }}</p>
+                            <p class="mb-0"><strong>Timing:</strong> {{ rec.timing }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if general_recommendations %}
+                <h4 class="mt-5 mb-3">General Recommendations</h4>
+                <div class="list-group">
+{% for rec in general_recommendations %}
+                    <div class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>{{ rec }}</div>
+{% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="d-grid gap-2 mt-5">
+                    <a href="{{ url_for('soil_analysis') }}" class="btn btn-outline-secondary">Analyze Another Crop</a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

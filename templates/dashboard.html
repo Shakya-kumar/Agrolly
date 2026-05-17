@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AgroAlly{% endblock %}
+
+{% block head %}
+<style>
+    .dashboard-welcome {
+        background: #eafaf1;
+        border-radius: 1rem;
+        padding: 2rem 2rem 1rem 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 8px rgba(34,139,34,0.05);
+    }
+    .quick-stats {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+    .stat-card {
+        background: #fff;
+        color: #204529;
+        border-radius: 1rem;
+        padding: 1.5rem 2rem;
+        flex: 1;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(34,139,34,0.08);
+        border: 1px solid #e0e0e0;
+        cursor: pointer;
+        transition: box-shadow 0.2s, border-color 0.2s, transform 0.1s;
+        text-decoration: none;
+    }
+    .stat-card:hover, .stat-card:focus {
+        box-shadow: 0 4px 16px rgba(34,139,34,0.12);
+        border-color: #2e6e4c;
+        transform: translateY(-2px) scale(1.03);
+        color: #204529;
+        text-decoration: none;
+    }
+    .stat-card i {
+        color: #2e6e4c;
+        margin-bottom: 0.5rem;
+    }
+    @media (max-width: 900px) {
+        .quick-stats { flex-direction: column; gap: 1rem; }
+    }
+</style>
+{% endblock %}
+
+{% block main_tabs %}{% endblock %}
+
+{% block content %}
+<div class="dashboard-welcome mb-4">
+    <h2 class="mb-2">Welcome, <span class="text-success">{{ session.get('username') }}</span>!</h2>
+    <p class="lead">Click a block below to access AgroAlly's main features. Get crop recommendations, analyze your soil, detect plant diseases, and more!</p>
+</div>
+<div class="quick-stats">
+    <a class="stat-card" href="{{ url_for('crop_recommendation') }}">
+        <i class="fas fa-seedling fa-2x mb-2"></i>
+        <div class="h4">Crop Recommendation</div>
+        <div class="display-6">{{ stats.crop_count or 0 }}</div>
+    </a>
+    <a class="stat-card" href="{{ url_for('soil_analysis') }}">
+        <i class="fas fa-tractor fa-2x mb-2"></i>
+        <div class="h4">Soil Analysis</div>
+        <div class="display-6">{{ stats.soil_count or 0 }}</div>
+    </a>
+    <a class="stat-card" href="{{ url_for('disease_analysis') }}">
+        <i class="fas fa-bug fa-2x mb-2"></i>
+        <div class="h4">Disease Detection</div>
+        <div class="display-6">{{ stats.disease_count or 0 }}</div>
+    </a>
+</div>
+{% endblock %}

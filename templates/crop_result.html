@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Recommendation Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Recommended Crop</h2>
+                <div class="alert alert-success text-center">
+                    <h3 class="mb-1">{{ crop|title }} ({{ hindi_name }})</h3>
+                </div>
+                <h4 class="mt-4">Input Parameters</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Value</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in range(attributes|length) %}
+                            <tr>
+                                <td>{{ attributes[i]|title }}</td>
+                                <td>{{ input_values[i] }}</td>
+                                <td>{{ unit_info[attributes[i]] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <a href="{{ url_for('crop_recommendation') }}" class="btn btn-outline-secondary">Back</a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

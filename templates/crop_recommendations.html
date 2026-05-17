@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Recommendations{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Growing Recommendations for {{ crop_name|title }}</h2>
+                
+                <h4 class="mt-4 mb-3">Current vs Optimal Parameters</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Current</th>
+                                <th>Optimal</th>
+                                <th>Difference</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for attr in soil_params.keys() %}
+                            <tr>
+                                <td><strong>{{ attr|title }}</strong></td>
+                                <td>{{ soil_params[attr]|round(2) }}</td>
+                                <td>{{ optimal_params[attr]|round(2) }}</td>
+                                <td>
+                                    {% if soil_params[attr] > optimal_params[attr] %}
+                                        <span class="badge bg-danger">+{{ (soil_params[attr] - optimal_params[attr])|round(2) }}</span>
+                                    {% elif soil_params[attr] < optimal_params[attr] %}
+                                        <span class="badge bg-warning">-{{ (optimal_params[attr] - soil_params[attr])|round(2) }}</span>
+                                    {% else %}
+                                        <span class="badge bg-success">Optimal</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ unit_info[attr] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="mt-5 mb-3">Recommendations</h4>
+                <div class="list-group">
+                    {% for recommendation in recommendations %}
+                        <div class="list-group-item">
+                            <i class="fas fa-seedling text-success me-2"></i>{{ recommendation }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-grid gap-2 mt-5">
+                    <a href="{{ url_for('grow_crop') }}" class="btn btn-outline-secondary">Get More Recommendations</a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

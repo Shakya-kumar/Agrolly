@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Disease Detection{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Plant Disease Detection</h2>
+                <p class="text-center mb-4">Upload an image of your plant to detect potential diseases.</p>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <form method="POST" action="{{ url_for('analyze_disease') }}" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="plantType" class="form-label">Plant Type</label>
+                        <select class="form-control" id="plantType" name="plantType" required>
+                            <option value="">Select plant type</option>
+                            <option value="tomato">Tomato</option>
+                            <option value="potato">Potato</option>
+                            <option value="corn">Corn</option>
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="diseaseType" class="form-label">Disease Type</label>
+                        <select class="form-control" id="diseaseType" name="diseaseType" required>
+                            <option value="leaf">Leaf Disease</option>
+                            <option value="fruit">Fruit Disease</option>
+                            <option value="root">Root Disease</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="plantImage" class="form-label">Upload Image</label>
+                        <input type="file" class="form-control" id="plantImage" name="plantImage" accept="image/*" required>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success">Analyze Image</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

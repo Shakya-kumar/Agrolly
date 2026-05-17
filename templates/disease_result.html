@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Disease Detection Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Disease Detection Result</h2>
+                
+                <div class="row">
+                    <div class="col-md-6 text-center">
+                        <img src="{{ image_path }}" alt="Plant Image" class="img-fluid rounded mb-3">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert {% if disease_detected %}alert-danger{% else %}alert-success{% endif %}">
+                            <h4 class="alert-heading">
+                                {% if disease_detected %}
+                                    <i class="fas fa-exclamation-triangle me-2"></i>Disease Detected
+                                {% else %}
+                                    <i class="fas fa-check-circle me-2"></i>No Disease Detected
+                                {% endif %}
+                            </h4>
+                            {% if disease_detected %}
+                                <p><strong>Disease Name:</strong> {{ disease_name }}</p>
+                                <p><strong>Confidence:</strong> {{ confidence|round(1) }}%</p>
+                            {% else %}
+                                <p>Your plant appears to be healthy! Continue monitoring regularly.</p>
+                            {% endif %}
+                        </div>
+
+                        <h5 class="mt-4">Analysis Details</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item"><strong>Plant Type:</strong> {{ plant_type|title }}</li>
+                            <li class="list-group-item"><strong>Disease Type Category:</strong> {{ disease_type|title }} Disease</li>
+                            <li class="list-group-item"><strong>Confidence Level:</strong> {{ confidence|round(1) }}%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4 class="mt-5 mb-3">Recommended Treatment</h4>
+                <div class="alert alert-info">
+                    <p>{{ treatment }}</p>
+                </div>
+
+                <h5 class="mt-4 mb-3">Prevention Tips</h5>
+                <ul class="list-group">
+                    <li class="list-group-item"><i class="fas fa-water me-2"></i>Maintain proper irrigation and drainage</li>
+                    <li class="list-group-item"><i class="fas fa-wind me-2"></i>Ensure good air circulation between plants</li>
+                    <li class="list-group-item"><i class="fas fa-leaf me-2"></i>Remove affected plant parts promptly</li>
+                    <li class="list-group-item"><i class="fas fa-recycle me-2"></i>Practice crop rotation</li>
+                    <li class="list-group-item"><i class="fas fa-binoculars me-2"></i>Monitor plants regularly for early detection</li>
+                </ul>
+
+                <div class="d-grid gap-2 mt-5">
+                    <a href="{{ url_for('disease_analysis') }}" class="btn btn-outline-secondary">Analyze Another Image</a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
